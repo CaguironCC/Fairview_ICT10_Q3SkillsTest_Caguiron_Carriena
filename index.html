@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account · Skills Test</title>
+    <!-- Bootstrap minimal (just for clean base) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #9ec3ff 100%);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+        .account-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(6px);
+            width: 100%;
+            max-width: 520px;
+            border-radius: 40px;
+            padding: 2.4rem 2rem 2.8rem;
+            box-shadow: 0 30px 50px rgba(0, 20, 50, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        .account-card h1 {
+            color: #3498db;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 30px;
+        }
+        .sub-head {
+            color: #36597e;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            border-left: 3px solid #2a7f4b;
+            padding-left: 1rem;
+        }
+        .field {
+            margin-bottom: 2rem;
+        }
+        .field label {
+            font-weight: 600;
+            color: #102a4e;
+            margin-bottom: 0.4rem;
+            display: block;
+            font-size: 0.95rem;
+        }
+        .field input {
+            width: 100%;
+            background: #f8fafd;
+            border: 2px solid #b9cef0;
+            border-radius: 60px;
+            padding: 0.9rem 1.5rem;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        .field input:focus {
+            border-color: #2a7f4b;
+            background: white;
+            box-shadow: 0 0 0 5px rgba(42,127,75,0.15);
+        }
+        .rule-panel {
+            background: #e7f0fd;
+            border-radius: 28px;
+            padding: 1.6rem 2rem;
+            margin: 2rem 0 1.8rem;
+        }
+        .rule-panel p {
+            font-weight: 700;
+            color: #132b44;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            padding: 0.45rem 0 0.45rem 2.1rem;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23aa3e3e" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="18" y1="6" x2="6" y2="18"/></svg>') left center no-repeat;
+            background-size: 1.3rem;
+            color: #4d3b2b;
+            font-weight: 500;
+        }
+        .rule-list li.rule-ok {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%232a7f4b" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>') left center no-repeat;
+            background-size: 1.3rem;
+            color: #166133;
+        }
+        .user-feedback {
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: .5rem;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            background: #dbeafe;
+            color: #102a4e;
+        }
+        .action-message {
+            background: white;
+            border-radius: 60px;
+            padding: 1rem 2rem;
+            margin: 1.5rem 0 0.5rem;
+            text-align: center;
+            font-size: 1.1rem;
+            border: 1px solid #cddefa;
+            min-height: 4.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .error-msg {
+            color: #ac2c34;
+            background: #ffe7e7;
+            border-color: #ffbfbf;
+        }
+        .success-msg {
+            color: #1b6d3c;
+            background: #dcf5e3;
+            border-color: #a3dfb6;
+        }
+        .btn-sign {
+            background: #102a4e;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            padding: 1rem;
+            border: none;
+            border-radius: 60px;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 1.2rem;
+            border: 1px solid #244669;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+        .btn-sign:hover {
+            background: #1b3f6b;
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,30,70,0.3);
+        }
+        .tiny-note {
+            text-align: center;
+            color: #56759b;
+            font-size: 0.8rem;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="account-card">
+        <h1><b>Create account</b></h1>
+        
+        <!-- username -->
+        <div class="field">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="at least 7 characters" autocomplete="off">
+        </div>
+
+        <!-- password -->
+        <div class="field">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="letter + number + 10+ length" autocomplete="off">
+        </div>
+
+        <!-- rule panel (visual requirements) -->
+        <div class="rule-panel">
+            <p>Password rules</p>
+            <div class="user-feedback" id="usernameRule">
+                Username min 7 chars
+            </div>
+            <ul class="rule-list" id="ruleList">
+                <li id="ruleMin" class="">at least 10 characters</li>
+                <li id="ruleLetter" class="">at least one letter (a-z, A-Z)</li>
+                <li id="ruleNumber" class="">at least one number (0-9)</li>
+            </ul>
+        </div>
+
+        <!-- message area exactly like sample: shows error / success -->
+        <div class="action-message" id="mainMessage">
+            Enter credentials
+        </div>
+
+        <!-- sign up button -->
+        <button class="btn-sign" id="signupBtn"> Sign up </button>
+        <div class="tiny-note">requirements are checked automatically</div>
+    </div>
+
+    <!-- PyScript core -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <!-- Load external Python file -->
+    <py-config>
+        packages = []
+        [[fetch]]
+        files = ["main.py"]
+    </py-config>
+    
+    <py-script src="main.py"></py-script>
+</body>
+</html>
